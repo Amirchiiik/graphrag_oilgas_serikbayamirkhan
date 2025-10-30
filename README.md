@@ -7,7 +7,7 @@
 
 ## 1. Project Overview
 
-The **GraphRAG ** system is designed to extract structured knowledge from large unstructured oil and gas documents (laws, reports, technical literature).  
+The **GraphRAG** system is designed to extract structured knowledge from large unstructured oil and gas documents (laws, reports, technical literature).  
 It combines deep language models, vector embeddings, and graph databases to transform textual data into a **knowledge graph** that supports semantic retrieval and reasoning.
 
 The system processes domain-specific PDFs and converts them into a connected network of entities and relationships.  
