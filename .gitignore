@@ -1,0 +1,24 @@
+# Jupyter / Python cache
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+
+# Environment / virtualenv
+venv/
+.env/
+*.env
+
+# Data and cache
+*_cache*
+*.zip
+*.pdf
+*.xlsx
+*.csv
+
+# OS files
+.DS_Store
+Thumbs.db

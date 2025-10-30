@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#9467bd", "id": "items of historic and cultural heritage", "label": "items of historic and cultural heritage\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#ff7f0e", "id": "self-contained", "label": "self-contained\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#d62728", "id": "Vestfjorden-Helgeland", "label": "Vestfjorden-Helgeland\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#d62728", "id": "ive types", "label": "ive types\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#bcbd22", "id": "Economides, M., Hill, A., and Economides, C.", "label": "Economides, M., Hill, A., and Economides, C.\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#9467bd", "id": "23% of product demand in the sector", "label": "23% of product demand in the sector\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#e377c2", "id": "Regenerator temperatures", "label": "Regenerator temperatures\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#bcbd22", "id": "asphaltene nuclear fragments", "label": "asphaltene nuclear fragments\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#1f77b4", "id": "1.88 (10\u221210) (k)\u22121.47(\u03c6)\u22120.53", "label": "1.88 (10\u221210) (k)\u22121.47(\u03c6)\u22120.53\n[Fluid Property Values]", "shape": "dot"}, {"color": "#d62728", "id": "LL", "label": "LL\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#17becf", "id": "Test separators", "label": "Test separators\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#9467bd", "id": "northeastern comer of Alaska", "label": "northeastern comer of Alaska\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#d62728", "id": "Van Nostrand Reinhold Co.", "label": "Van Nostrand Reinhold Co.\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#1f77b4", "id": "96 md", "label": "96 md\n[Fluid Property Values]", "shape": "dot"}, {"color": "#17becf", "id": "braking power", "label": "braking power\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#e377c2", "id": "phosphates", "label": "phosphates\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#17becf", "id": "heavier naphtha fraction", "label": "heavier naphtha fraction\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#9467bd", "id": "development planning", "label": "development planning\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#2ca02c", "id": "largest consumer of oil products", "label": "largest consumer of oil products\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#2ca02c", "id": "more crude oil", "label": "more crude oil\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#bcbd22", "id": "successive addition of one molecule to another", "label": "successive addition of one molecule to another\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#bcbd22", "id": "molecular constituents of asphaltene fraction", "label": "molecular constituents of asphaltene fraction\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#ff7f0e", "id": "drilling and completion practices", "label": "drilling and completion practices\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#bcbd22", "id": "acid species", "label": "acid species\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#d62728", "id": "VGO", "label": "VGO\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#ff7f0e", "id": "hollow bamboo stems", "label": "hollow bamboo stems\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#ff7f0e", "id": "subsequent events", "label": "subsequent events\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#17becf", "id": "co-distribution", "label": "co-distribution\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#9467bd", "id": "Sustainable society", "label": "Sustainable society\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#1f77b4", "id": "0.998", "label": "0.998\n[Fluid Property Values]", "shape": "dot"}, {"color": "#9467bd", "id": "compliance by subsoil users", "label": "compliance by subsoil users\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#8c564b", "id": "gas and retrograde liquid", "label": "gas and retrograde liquid\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#ff7f0e", "id": "termination systems", "label": "termination systems\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#7f7f7f", "id": "drainage process", "label": "drainage process\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#e377c2", "id": "catalyst(s)", "label": "catalyst(s)\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#1f77b4", "id": "Equation 14-39", "label": "Equation 14-39\n[Fluid Property Values]", "shape": "dot"}, {"color": "#2ca02c", "id": "oil and gas and associated activity applications", "label": "oil and gas and associated activity applications\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#ff7f0e", "id": "regeneration", "label": "regeneration\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#d62728", "id": "Hillegom, the Netherlands", "label": "Hillegom, the Netherlands\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#9467bd", "id": "offshore areas", "label": "offshore areas\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#8c564b", "id": "Gas consumption", "label": "Gas consumption\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#7f7f7f", "id": "Any situation where an unmeasured volume is determined", "label": "Any situation where an unmeasured volume is determined\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#ff7f0e", "id": "exploratory program", "label": "exploratory program\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#9467bd", "id": "grant permission to alienate the subsoil use right", "label": "grant permission to alienate the subsoil use right\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#8c564b", "id": "other gas", "label": "other gas\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#8c564b", "id": "effectiveness of gas-cap expansion", "label": "effectiveness of gas-cap expansion\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#9467bd", "id": "conceptual framework of World Bank", "label": "conceptual framework of World Bank\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#2ca02c", "id": "Petroleum use", "label": "Petroleum use\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#2ca02c", "id": "standard methods of petroleum fractionation", "label": "standard methods of petroleum fractionation\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#e377c2", "id": "Lithium and barium soap greases", "label": "Lithium and barium soap greases\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#d62728", "id": "tDxf", "label": "tDxf\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#9467bd", "id": "rail transportation tariffs", "label": "rail transportation tariffs\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#9467bd", "id": "High priority wildlife", "label": "High priority wildlife\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#1f77b4", "id": "2554 STB/day", "label": "2554 STB/day\n[Fluid Property Values]", "shape": "dot"}, {"color": "#ff7f0e", "id": "overlapping", "label": "overlapping\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#7f7f7f", "id": "sediment formation/deposition", "label": "sediment formation/deposition\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#d62728", "id": "the winner", "label": "the winner\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#7f7f7f", "id": "permeability reduction", "label": "permeability reduction\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#2ca02c", "id": "gas + gasoline", "label": "gas + gasoline\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#e377c2", "id": "higher boiling material", "label": "higher boiling material\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#17becf", "id": "degree of homogeneity", "label": "degree of homogeneity\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#bcbd22", "id": "constituents", "label": "constituents\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#2ca02c", "id": "Gas dissolved in an oil volume", "label": "Gas dissolved in an oil volume\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#9467bd", "id": "subsidiary", "label": "subsidiary\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#17becf", "id": "f\u0027(bk)", "label": "f\u0027(bk)\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#ff7f0e", "id": "Vogel\u2019s methodology", "label": "Vogel\u2019s methodology\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#7f7f7f", "id": "flow-back fluids from well completion and stimulation operations", "label": "flow-back fluids from well completion and stimulation operations\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#d62728", "id": "social discrimination", "label": "social discrimination\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#17becf", "id": "empirical correlations", "label": "empirical correlations\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#d62728", "id": "consequences", "label": "consequences\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#d62728", "id": "ln / ln ln", "label": "ln / ln ln\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#d62728", "id": "lower", "label": "lower\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#9467bd", "id": "studied in 1981a", "label": "studied in 1981a\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#d62728", "id": "trap", "label": "trap\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#7f7f7f", "id": "residuum hydroconversion", "label": "residuum hydroconversion\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#17becf", "id": "projected ultimate value", "label": "projected ultimate value\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#d62728", "id": "c_r", "label": "c_r\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#1f77b4", "id": "Equation 14-54", "label": "Equation 14-54\n[Fluid Property Values]", "shape": "dot"}, {"color": "#ff7f0e", "id": "other internal and external systems", "label": "other internal and external systems\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#e377c2", "id": "slurry catalysts", "label": "slurry catalysts\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#1f77b4", "id": "sand thickness of 50 ft.", "label": "sand thickness of 50 ft.\n[Fluid Property Values]", "shape": "dot"}, {"color": "#7f7f7f", "id": "fluid boundaries", "label": "fluid boundaries\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#e377c2", "id": "environmentally objectionable components", "label": "environmentally objectionable components\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#8c564b", "id": "corrections for temperature, pressure or shrinkage", "label": "corrections for temperature, pressure or shrinkage\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#7f7f7f", "id": "radial flow", "label": "radial flow\n[Reservoir Flow \u0026 Properties]", "shape": "dot"}, {"color": "#e377c2", "id": "reformer feedstock", "label": "reformer feedstock\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#9467bd", "id": "primary concern", "label": "primary concern\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#ff7f0e", "id": "work order procedure", "label": "work order procedure\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#2ca02c", "id": "Advances in Petroleum Geochemistry", "label": "Advances in Petroleum Geochemistry\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}, {"color": "#e377c2", "id": "liquid", "label": "liquid\n[Kerogen \u0026 Oil Formation]", "shape": "dot"}, {"color": "#d62728", "id": "b pss\\", "label": "b pss\\\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#1f77b4", "id": "Figures 9-8 through 9-14", "label": "Figures 9-8 through 9-14\n[Fluid Property Values]", "shape": "dot"}, {"color": "#9467bd", "id": "subsistence fishery", "label": "subsistence fishery\n[Resource Development \u0026 Environment]", "shape": "dot"}, {"color": "#d62728", "id": "Boyce, A.", "label": "Boyce, A.\n[Geological Locations \u0026 Data]", "shape": "dot"}, {"color": "#17becf", "id": "upward curvature", "label": "upward curvature\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#8c564b", "id": "Deep-earth-gas", "label": "Deep-earth-gas\n[Reservoir Pressure \u0026 Flow]", "shape": "dot"}, {"color": "#bcbd22", "id": "asphaltene aggregation", "label": "asphaltene aggregation\n[Hydrocarbon Composition \u0026 Properties]", "shape": "dot"}, {"color": "#ff7f0e", "id": "floating metal roofs", "label": "floating metal roofs\n[Flow Assurance Methods]", "shape": "dot"}, {"color": "#17becf", "id": "compressibility factor of the liq-uid", "label": "compressibility factor of the liq-uid\n[Fluid Property Characterization]", "shape": "dot"}, {"color": "#2ca02c", "id": "saturated oil reservoirs", "label": "saturated oil reservoirs\n[Petroleum Processing \u0026 Composition]", "shape": "dot"}]);
+                  edges = new vis.DataSet([]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
